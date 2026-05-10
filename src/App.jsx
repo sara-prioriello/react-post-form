@@ -8,7 +8,7 @@ const initialFormData = {
   authorName: '',
   articleTitle: '',
   articleContent: '',
-  available: false
+  public: false
 
 }
 
@@ -22,7 +22,7 @@ function App() {
   function handleformData(e) {
 
     const value =
-      e.target.type === "checkbos" ?
+      e.target.type === "checkbox" ?
         e.target.checked : e.target.value;
     setFormData({
       ...formData,
@@ -45,7 +45,7 @@ function App() {
         <textarea className="form-control" rows="5" id="articleContent" type="text" name="articleContent" placeholder='content' value={formData.articleContent} onChange={handleformData}></textarea>
         <div className="form-check mb-3">
           <label className="form-check-label">
-            <input className="form-check-input" type="checkbox" name="available" value={formData.available} onChange={handleformData} />Public
+            <input className="form-check-input" type="checkbox" name="public" checked={formData.public} onChange={handleformData} />Public
           </label>
         </div>
         <button type="submit" className="btn btn-primary" >Clear</button>
@@ -62,6 +62,7 @@ function App() {
         <div className="article-content">
           <p>{formData.articleContent}</p>
         </div>
+        <div className="public"><p>{formData.public ? "Public" : "Bozza"}</p></div>
       </div>
 
 
